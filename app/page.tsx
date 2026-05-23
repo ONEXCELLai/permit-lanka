@@ -1,65 +1,92 @@
-import Image from "next/image";
+"use client";
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-permit-light">
+      
+      {/* HERO SECTION */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1920" 
+            alt="Corporate Cars" 
+            fill
+            className="object-cover"
+            priority
+          />
+          {/* Blue overlay for corporate look */}
+          <div className="absolute inset-0 bg-permit-navy/70 mix-blend-multiply" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+          <motion.span 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+            className="inline-block py-1 px-3 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-100 text-xs font-semibold tracking-wider uppercase mb-6"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            A Sister Company of Chithrasumana Motors
+          </motion.span>
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-5xl md:text-7xl font-heading font-bold text-white mb-6 leading-tight"
           >
-            Documentation
-          </a>
+            Unlock Your Dream Vehicle with <span className="text-permit-accent text-blue-400">Permit Lanka</span>
+          </motion.h1>
+          
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
+            className="text-gray-200 font-light text-lg md:text-xl mb-10 max-w-2xl mx-auto"
+          >
+            Sri Lanka&apos;s most trusted partner for government vehicle permits. We handle the entire import process with 100% transparency.
+          </motion.p>
+          
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.6 }}
+            className="flex flex-col sm:flex-row justify-center gap-4"
+          >
+            <Link href="/vehicles" className="bg-permit-accent text-white px-8 py-4 font-semibold tracking-wide rounded-md hover:bg-permit-accenthover transition-colors shadow-lg shadow-blue-500/30">
+              Browse Permit Vehicles
+            </Link>
+            <Link href="/process" className="bg-white text-permit-navy px-8 py-4 font-semibold tracking-wide rounded-md hover:bg-gray-100 transition-colors">
+              How It Works
+            </Link>
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-heading font-bold text-permit-navy">Why Choose Permit Lanka?</h2>
+            <div className="w-20 h-1 bg-permit-accent mx-auto mt-6 rounded-full"></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {[
+              { icon: 'fa-shield-halved', title: 'Trusted Legacy', desc: 'Backed by Chithrasumana Motors, we bring over 20 years of direct import experience.' },
+              { icon: 'fa-file-invoice-dollar', title: 'Hassle-Free Clearing', desc: 'From L/C opening to customs clearance, our team manages all permit documentation.' },
+              { icon: 'fa-car-side', title: 'Verified Quality', desc: '100% genuine auction sheets provided. We only import vehicles of the highest grade.' }
+            ].map((feature, index) => (
+              <motion.div 
+                key={index}
+                initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.2 }}
+                className="bg-permit-light p-8 rounded-xl border border-permit-silver hover:shadow-xl transition-shadow text-center"
+              >
+                <div className="w-16 h-16 mx-auto bg-blue-100 text-permit-accent rounded-full flex items-center justify-center text-2xl mb-6">
+                  <i className={`fa-solid ${feature.icon}`}></i>
+                </div>
+                <h3 className="text-xl font-heading font-bold text-permit-navy mb-4">{feature.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{feature.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </main>
   );
 }
